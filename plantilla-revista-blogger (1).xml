@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+body{margin:0;background:#F6F6F4;color:#1D1F22;font:18px/1.7 'Source Serif 4',Georgia,serif}
+a{color:#34383E}a:hover{color:#000}
+img{max-width:100%;height:auto}
+h1,h2,h3,.marca{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;color:#1D1F22}
+.ancho{max-width:1112px;margin:0 auto;padding:0 24px}
+.cabecera{text-align:center;padding:36px 0 24px}
+.marca{font-size:clamp(48px,9vw,84px);font-weight:600;text-decoration:none}
+.lema{font-style:italic;color:#45484D}
+.menu{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;border-top:2px solid #1D1F22;border-bottom:1px solid #1D1F22;padding:12px 0;font:500 14px Inter,sans-serif}
+.menu a{text-decoration:none}
+.menu form{margin-left:auto;display:flex;gap:6px}
+input,textarea{font:inherit;border:1px solid #7D828A;padding:8px 10px;background:#fff;max-width:100%;box-sizing:border-box}
+button,.boton,input[type=button]{font:600 14px Inter,sans-serif;border:1px solid #34383E;background:transparent;color:#34383E;padding:9px 18px;cursor:pointer;text-decoration:none}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 32px;padding:40px 0}
+.tarjeta h2{font-size:28px;margin:6px 0}.tarjeta h2 a{text-decoration:none;color:#1D1F22}
+.tarjeta img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.portada .tarjeta:first-child{grid-column:1/-1;border-bottom:1px solid #D4D4D2;padding-bottom:40px}
+.portada .tarjeta:first-child h2{font-size:clamp(34px,5vw,52px)}
+.portada .tarjeta:first-child img{aspect-ratio:21/9}
+.meta,.cat{font:13px Inter,sans-serif;color:#5C6066}.cat a{font-weight:600;text-decoration:none;margin-right:10px}
+.articulo{max-width:720px;margin:0 auto;padding:48px 0;font-size:19px}
+.articulo h1{font-size:clamp(36px,6vw,56px);margin:10px 0}
+.cuerpo h2{font-size:34px}.cuerpo h3{font-size:26px}
+.cuerpo blockquote{margin:28px 0;padding:18px 0;border-top:1px solid #1D1F22;border-bottom:1px solid #1D1F22;font:italic 28px/1.35 'Cormorant Garamond',serif}
+.cuerpo table{width:100%;border-collapse:collapse;font-size:16px}.cuerpo td,.cuerpo th{border:1px solid #D4D4D2;padding:8px}
+.indice{border-left:2px solid #7D828A;padding:4px 20px;margin:24px 0;font:15px/2 Inter,sans-serif}
+.notas{border-top:1px solid #D4D4D2;font-size:15px;margin-top:32px}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.seccion{padding:36px 0;border-top:2px solid #1D1F22}
+.disciplinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px}
+.disciplinas a{background:#34383E;color:#F6F6F4;padding:28px 22px;text-decoration:none}
+.disciplinas strong{display:block;font:600 30px 'Cormorant Garamond',serif}
+.destacados a{display:block;padding:16px 0;border-bottom:1px solid #D4D4D2;font:28px 'Cormorant Garamond',serif;text-decoration:none}
+footer{background:#1D1F22;color:#E4E5E7;padding:44px 0;font:14px/1.8 Inter,sans-serif;margin-top:40px}
+footer a{color:#E4E5E7}footer h2,footer h3{color:#E4E5E7}
+.paginas{display:flex;justify-content:space-between;padding-bottom:30px}
+]]></b:skin>
+</head>
+<body>
+<header class='ancho'>
+  <div class='cabecera'>
+    <a class='marca' expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+    <div class='lema'>Revista independiente de filosofía, historia, sociedad y pensamiento político</div>
+  </div>
+  <nav class='menu'>
+    <a expr:href='data:blog.homepageUrl'>Inicio</a>
+    <a href='/search/label/Filosofía'>Filosofía</a>
+    <a href='/search/label/Historia'>Historia</a>
+    <a href='/search/label/Sociología'>Sociología</a>
+    <a href='/search/label/Filosofía política'>Filosofía política</a>
+    <a href='/search/label/Reseñas'>Reseñas</a>
+    <a href='/p/sobre-el-autor.html'>Sobre el autor</a>
+    <a href='#contacto'>Contacto</a>
+    <form action='/search'><input aria-label='Buscar artículos' name='q' placeholder='Buscar' type='search'/><button type='submit'>Buscar</button></form>
+  </nav>
+</header>
+<main class='ancho'>
+  <b:section id='principal' showaddelement='no'>
+    <b:widget id='Blog1' locked='true' title='Entradas' type='Blog' version='2'>
+      <b:includable id='main'>
+        <b:if cond='data:view.isSingleItem'>
+          <b:loop values='data:posts' var='post'>
+            <article class='articulo'>
+              <div class='cat'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div>
+              <h1><data:post.title/></h1>
+              <b:if cond='data:view.isPost'>
+                <div class='meta'><data:post.author.name/> · <b:eval expr='data:post.date format &quot;d MMMM yyyy&quot;'/><span class='tiempo'/></div>
+              </b:if>
+              <div class='cuerpo'><data:post.body/></div>
+              <b:if cond='data:view.isPost'><div class='compartir'/></b:if>
+            </article>
+          </b:loop>
+          <b:if cond='data:view.isPost'>
+            <section class='seccion destacados' hidden='hidden'><h2>Artículos relacionados</h2><div class='relacionados'/></section>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:view.isSearch'><h1><data:view.title.escaped/></h1></b:if>
+          <div expr:class='data:view.isHomepage ? &quot;lista portada&quot; : &quot;lista&quot;'>
+            <b:loop values='data:posts' var='post'>
+              <article class='tarjeta'>
+                <b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200)' loading='lazy'/></a></b:if>
+                <div class='cat'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div>
+                <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                <p><data:post.snippets.long/></p>
+                <div class='meta'><data:post.author.name/> · <b:eval expr='data:post.date format &quot;d MMMM yyyy&quot;'/></div>
+              </article>
+            </b:loop>
+          </div>
+          <div class='paginas'>
+            <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>Más recientes</a></b:if>
+            <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Anteriores</a></b:if>
+          </div>
+        </b:if>
+      </b:includable>
+    </b:widget>
+  </b:section>
+  <b:if cond='data:view.isHomepage'>
+    <section class='seccion' hidden='hidden'><h2>Ensayos destacados</h2><div class='destacados ensayos'/></section>
+    <section class='seccion'><h2>Explorar por disciplinas</h2>
+      <div class='disciplinas'>
+        <a href='/search/label/Filosofía'><strong>Filosofía</strong>Metafísica, conocimiento, ética y antropología.</a>
+        <a href='/search/label/Historia'><strong>Historia</strong>Del Perú y el mundo a Piura y su patrimonio.</a>
+        <a href='/search/label/Sociología'><strong>Sociología</strong>Cultura, identidad, religión y sociedad.</a>
+        <a href='/search/label/Filosofía política'><strong>Filosofía política</strong>Estado, legitimidad, justicia y libertad.</a>
+      </div>
+    </section>
+  </b:if>
+</main>
+<footer id='contacto'>
+  <div class='ancho'>
+    <b:section id='pie' showaddelement='yes'>
+      <b:widget id='ContactForm1' title='Contacto' type='ContactForm' version='2'/>
+      <b:widget id='BlogArchive1' title='Archivo' type='BlogArchive' version='2'/>
+      <b:widget id='Label1' title='Temas' type='Label' version='2'/>
+    </b:section>
+    <p><a href='/p/politica-de-privacidad.html'>Política de privacidad</a></p>
+    <p>© 2026 Gabriel Saavedra. Todos los derechos reservados.</p>
+  </div>
+</footer>
+<script>
+//<![CDATA[
+
+(function(){
+function crea(t,h,c){var e=document.createElement(t);if(h)e.textContent=h;if(c)e.className=c;return e}
+var cuerpo=document.querySelector('.cuerpo');
+if(cuerpo){
+  /* Notas al pie: en la entrada se escribe [[texto de la nota]] */
+  var notas=[];
+  cuerpo.innerHTML=cuerpo.innerHTML.replace(/\[\[([\s\S]+?)\]\]/g,function(m,t){notas.push(t);var n=notas.length;return '<sup><a id="ref'+n+'" href="#nota'+n+'">'+n+'</a></sup>'});
+  if(notas.length){var d=crea('div','','notas');d.innerHTML='<ol>'+notas.map(function(t,i){return '<li id="nota'+(i+1)+'">'+t+' <a href="#ref'+(i+1)+'">↑</a></li>'}).join('')+'</ol>';cuerpo.appendChild(d)}
+  var min=Math.max(1,Math.round(cuerpo.textContent.trim().split(/\s+/).length/200));
+  document.querySelector('.tiempo').textContent=' · '+min+' min de lectura';
+  var tit=cuerpo.querySelectorAll('h2,h3');
+  if(tit.length>1){var nav=crea('nav','','indice');nav.appendChild(crea('strong','Índice'));
+    tit.forEach(function(h,i){h.id=h.id||'s'+i;var a=crea('a',h.textContent);a.href='#'+h.id;a.style.display='block';if(h.tagName=='H3')a.style.paddingLeft='16px';nav.appendChild(a)});
+    cuerpo.insertBefore(nav,cuerpo.firstChild)}
+  var u=encodeURIComponent(location.href.split('?')[0]),t=encodeURIComponent(document.title);
+  [['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['WhatsApp','https://wa.me/?text='+t+'%20'+u],['X','https://twitter.com/intent/tweet?url='+u+'&text='+t],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+u]].forEach(function(r){
+    var a=crea('a',r[0],'boton');a.href=r[1];a.target='_blank';a.rel='noopener';document.querySelector('.compartir').appendChild(a)});
+}
+function feed(etiqueta,max,fn){
+  fetch('/feeds/posts/summary/-/'+encodeURIComponent(etiqueta)+'?alt=json&max-results='+max).then(function(r){return r.json()}).then(function(j){
+    fn((j.feed.entry||[]).map(function(e){return {t:e.title.$t,u:e.link.filter(function(l){return l.rel=='alternate'})[0].href}}))}).catch(function(){})}
+function pinta(caja,items){items.forEach(function(p){var a=crea('a',p.t);a.href=p.u;caja.appendChild(a)});if(items.length)caja.closest('section').hidden=false}
+var dest=document.querySelector('.ensayos');if(dest)feed('Destacado',5,function(i){pinta(dest,i)});
+var rel=document.querySelector('.relacionados'),et=document.querySelector('.articulo .cat a');
+if(rel&&et)feed(et.textContent,4,function(i){pinta(rel,i.filter(function(p){return p.u.split('?')[0].replace(/^https?:/,'')!=location.href.split(/[?#]/)[0].replace(/^https?:/,'')}).slice(0,3))});
+})();
+
+//]]>
+</script>
+</body>
+</html>

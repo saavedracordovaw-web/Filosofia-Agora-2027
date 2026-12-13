@@ -10,6 +10,7 @@ export const categorias = {
   historia: { nombre: 'Historia', texto: 'Del Perú y el mundo a Piura y su patrimonio.', seo: 'Artículos de historia del Perú y del mundo, de Piura y su patrimonio, en El Ágora del Pensamiento.' },
   sociologia: { nombre: 'Sociología', texto: 'Cultura, identidad, religión y sociedad.', seo: 'Artículos de sociología sobre cultura, identidad, religión y sociedad, en El Ágora del Pensamiento.' },
   'filosofia-politica': { nombre: 'Filosofía política', texto: 'Estado, legitimidad, justicia y libertad.', seo: 'Reflexiones de filosofía política sobre el Estado, la legitimidad, la justicia y la libertad.' },
+  'gestion-cultural': { nombre: 'Gestión Cultural', texto: 'Patrimonio, políticas culturales y gestión de la cultura.', seo: 'Artículos de gestión cultural sobre patrimonio, políticas culturales y gestión de la cultura, en El Ágora del Pensamiento.' },
   resenas: { nombre: 'Reseñas', texto: 'Libros, textos clásicos y autores.', seo: 'Reseñas críticas de libros, textos clásicos y autores, en El Ágora del Pensamiento.' },
 };
 

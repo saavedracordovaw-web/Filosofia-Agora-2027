@@ -30,6 +30,7 @@ export default config({
             { label: 'Historia', value: 'historia' },
             { label: 'Sociología', value: 'sociologia' },
             { label: 'Filosofía política', value: 'filosofia-politica' },
+            { label: 'Gestión Cultural', value: 'gestion-cultural' },
             { label: 'Reseñas', value: 'resenas' },
           ],
         }),

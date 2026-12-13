@@ -1,11 +1,9 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 
-// Se define en Vercel como "equipo/proyecto" de Keystatic Cloud
-const proyecto = import.meta.env.PUBLIC_KEYSTATIC_PROJECT;
-
 export default config({
-  storage: proyecto ? { kind: 'cloud' } : { kind: 'local' },
-  cloud: proyecto ? { project: proyecto } : undefined,
+  storage: import.meta.env.DEV
+    ? { kind: 'local' }
+    : { kind: 'github', repo: 'saavedracordovaw-web/Filosofia-Agora-2027' },
   ui: { brand: { name: 'Ágora' } },
   collections: {
     articulos: collection({

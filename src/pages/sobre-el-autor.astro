@@ -1,8 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ajustes } from '../lib/datos';
+import { ajustes, migas } from '../lib/datos';
 const s = await ajustes();
+const datos = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: { '@type': 'Person', name: s.firma, jobTitle: s.cargo, description: s.biografia, url: new URL('/sobre-el-autor', Astro.site).href },
+  },
+  migas(Astro.site!, [['Sobre el autor', '/sobre-el-autor']]),
+];
 ---
-<Base titulo="Sobre el autor">
+<Base titulo="Sobre el autor" descripcion={`Perfil de ${s.firma}, ${s.cargo.toLowerCase()} de la revista ${s.nombre}.`} datos={datos}>
   <div class="articulo autor">{s.foto && <img src={s.foto} alt={s.firma} />}<div><h1>{s.firma}</h1><p>{s.biografia}</p></div></div>
 </Base>

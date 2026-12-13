@@ -4,23 +4,30 @@ import Tarjetas from '../layouts/Tarjetas.astro';
 import { ajustes, articulos, categorias, fechaLarga } from '../lib/datos';
 const s = await ajustes();
 const todos = await articulos();
-const [primero, ...resto] = todos;
-const destacados = todos.filter((a) => a.entry.destacado);
+const ensayos = todos.filter((a) => a.entry.categoria !== 'resenas');
+const primero = todos.find((a) => a.entry.destacado) ?? ensayos[0] ?? todos[0];
+const ultimas = ensayos.filter((a) => a !== primero).slice(0, 6);
+const destacados = todos.filter((a) => a.entry.destacado && a !== primero);
+const resenas = todos.filter((a) => a.entry.categoria === 'resenas' && a !== primero).slice(0, 3);
+const imagen = primero?.entry.portada || primero?.entry.libro.portada;
 ---
-<Base>
-  {primero && (
+<Base imagen={imagen} imagenAlt={primero?.entry.portadaAlt}>
+  <h1 class="oculto">{s.nombre}</h1>
+  {primero ? (
     <article class="destacada">
-      {primero.entry.portada && <a href={`/articulos/${primero.slug}`}><img class="foto" src={primero.entry.portada} alt="" /></a>}
+      {imagen && <a href={`/articulos/${primero.slug}`}><img class="foto" src={imagen} alt={primero.entry.portadaAlt || primero.entry.title} /></a>}
       <div>
         <div class="meta">{categorias[primero.entry.categoria].nombre}</div>
         <h2><a href={`/articulos/${primero.slug}`}>{primero.entry.title}</a></h2>
         <p>{primero.entry.resumen}</p>
-        <div class="meta">{s.firma} · {fechaLarga(primero.entry.fecha)}</div>
-        <p><a href={`/articulos/${primero.slug}`}>Leer artículo</a></p>
+        <div class="meta">{primero.entry.autor || s.firma} · {fechaLarga(primero.entry.fecha)}</div>
+        <p><a href={`/articulos/${primero.slug}`}>Leer publicación</a></p>
       </div>
     </article>
+  ) : (
+    <p class="vacio">Las primeras publicaciones de la revista estarán disponibles pronto.</p>
   )}
-  {resto.length > 0 && <section><h2>Últimas publicaciones</h2><Tarjetas lista={resto.slice(0, 6)} /></section>}
+  {ultimas.length > 0 && <section><h2>Últimas publicaciones</h2><Tarjetas lista={ultimas} /></section>}
   {destacados.length > 0 && (
     <section class="seccion"><h2>Ensayos destacados</h2><div class="filas">{destacados.map((a) => <a href={`/articulos/${a.slug}`}>{a.entry.title}</a>)}</div></section>
   )}
@@ -28,8 +35,11 @@ const destacados = todos.filter((a) => a.entry.destacado);
     <h2>Explorar por disciplinas</h2>
     <div class="disciplinas">{Object.entries(categorias).map(([k, c]) => <a href={`/categoria/${k}`}><strong>{c.nombre}</strong>{c.texto}</a>)}</div>
   </section>
+  {resenas.length > 0 && (
+    <section class="seccion"><h2>Reseñas recientes</h2><Tarjetas lista={resenas} /><p><a href="/categoria/resenas">Ver todas las reseñas</a></p></section>
+  )}
   <section class="seccion autor">
     {s.foto && <img src={s.foto} alt={s.firma} />}
-    <div><h2>Sobre el autor</h2><p>{s.biografia}</p></div>
+    <div><h2>{s.cargo}</h2><p><strong>{s.firma}</strong></p><p>{s.biografia}</p><p><a href="/sobre-el-autor">Conocer más</a></p></div>
   </section>
 </Base>

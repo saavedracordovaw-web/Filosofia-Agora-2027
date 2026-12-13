@@ -35,3 +35,45 @@ input{font:inherit;min-height:40px;border:1px solid #7D828A;padding:0 12px;backg
 .compartir a{border:1px solid #34383E;padding:8px 16px;text-decoration:none}
 footer{background:#1D1F22;color:#E4E5E7;padding:40px 0;margin-top:40px;font:14px/1.8 Inter,sans-serif}
 footer a{color:#E4E5E7;margin-right:16px}
+
+/* Revista: portada, reseñas, artículo y móvil */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.menu a[aria-current]{border-bottom:2px solid #1D1F22}
+.vacio{padding:48px 0;font-style:italic;text-align:center}
+.lista article{min-width:0}
+.lista .resena{display:flex;gap:18px;align-items:flex-start;border-top:1px solid #1D1F22;padding-top:18px}
+.resena>div{min-width:0}.resena h3{margin-top:2px}.resena p{margin:8px 0}
+.resena>a{flex:0 0 108px}
+.libro{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:2px 3px 10px #0003}
+.obra{font-size:16px;color:#45484D}
+.leer{font:600 13px Inter,sans-serif}
+.subtitulo{font:italic 500 28px/1.3 'Cormorant Garamond',serif;margin:0 0 12px}
+.entradilla{color:#45484D;border-left:2px solid #7D828A;padding-left:18px}
+.ficha{display:flex;gap:22px;align-items:center;margin:28px 0;padding:20px 0;border-top:1px solid #D4D4D2;border-bottom:1px solid #D4D4D2}
+.ficha .libro{width:120px;flex:0 0 120px}.ficha p{margin:4px 0}
+.articulo{overflow-wrap:break-word}
+.cuerpo figure{margin:32px 0;text-align:center}
+.cuerpo img{display:block;margin:0 auto}
+.cuerpo figcaption,.pie{display:block;font:13px/1.6 Inter,sans-serif;color:#5C6066;margin-top:8px;text-align:center}
+.con-pie{display:block;margin:32px 0}
+.cuerpo table{display:block;overflow-x:auto}
+.bibliografia{margin-top:40px;border-top:2px solid #1D1F22;font-size:16px}
+.bibliografia h2{font-size:30px}
+.bibliografia p,.bibliografia li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.bibliografia ul,.bibliografia ol{list-style:none;padding:0}
+.volver{font:600 14px Inter,sans-serif}
+@media (max-width:640px){
+  body{font-size:17px}
+  .ancho{padding:0 18px}
+  .cabecera{padding:22px 0 18px}
+  .marca{display:inline-block;font-size:40px}
+  .lema{font-size:15px;line-height:1.5}
+  .menu{gap:6px 16px}
+  .menu a{padding:4px 0}
+  .menu form,.menu input{width:100%}
+  .menu input{box-sizing:border-box}
+  .destacada{padding:28px 0;gap:18px}
+  .destacada>a,.destacada>div{flex-basis:100%}
+  .articulo{padding:24px 0;font-size:18px}
+  .lista{grid-template-columns:1fr}
+}

@@ -1,15 +1,26 @@
 ---
-import { categorias, fechaLarga } from '../lib/datos';
-const { lista } = Astro.props;
+import { ajustes, categorias, fechaLarga, type Articulo } from '../lib/datos';
+const { lista } = Astro.props as { lista: Articulo[] };
+const s = await ajustes();
 ---
 <div class="lista">
-  {lista.map(({ slug, entry }) => (
-    <article data-texto={[entry.title, entry.resumen, entry.subcategoria, categorias[entry.categoria].nombre, ...entry.etiquetas].join(' ')}>
-      {entry.portada && <a href={`/articulos/${slug}`}><img class="foto" src={entry.portada} alt="" loading="lazy" /></a>}
-      <div class="meta">{categorias[entry.categoria].nombre}</div>
-      <h3><a href={`/articulos/${slug}`}>{entry.title}</a></h3>
-      <p>{entry.resumen}</p>
-      <div class="meta">{fechaLarga(entry.fecha)}</div>
-    </article>
-  ))}
+  {lista.map(({ slug, entry }) => {
+    const enlace = `/articulos/${slug}`;
+    const resena = entry.categoria === 'resenas';
+    const autor = entry.autor || s.firma;
+    const imagen = resena ? entry.libro.portada || entry.portada : entry.portada;
+    return (
+      <article class={resena ? 'resena' : undefined} data-texto={[entry.title, entry.subtitulo, entry.resumen, entry.subcategoria, autor, entry.libro.titulo, entry.libro.autor, categorias[entry.categoria].nombre, ...entry.etiquetas].join(' ')}>
+        {imagen && <a href={enlace} tabindex="-1" aria-hidden="true"><img class={resena ? 'libro' : 'foto'} src={imagen} alt="" loading="lazy" /></a>}
+        <div>
+          <div class="meta">{categorias[entry.categoria].nombre}</div>
+          <h3><a href={enlace}>{entry.title}</a></h3>
+          {resena && entry.libro.autor && <p class="obra">{entry.libro.titulo && <em>{entry.libro.titulo}</em>}{entry.libro.titulo && ', '}de {entry.libro.autor}</p>}
+          <p>{entry.resumen}</p>
+          <div class="meta">{resena ? `Reseña de ${autor} · ` : ''}{fechaLarga(entry.fecha)}</div>
+          {resena && <a class="leer" href={enlace}>Leer la reseña completa</a>}
+        </div>
+      </article>
+    );
+  })}
 </div>

@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tarjetas from '../../layouts/Tarjetas.astro';
-import { articulos, categorias } from '../../lib/datos';
+import { articulos, categorias, migas } from '../../lib/datos';
 export const getStaticPaths = () => Object.keys(categorias).map((categoria) => ({ params: { categoria } }));
 const { categoria } = Astro.params;
 const c = categorias[categoria as keyof typeof categorias];
 const lista = (await articulos()).filter((a) => a.entry.categoria === categoria);
 ---
-<Base titulo={c.nombre} descripcion={c.texto}>
+<Base titulo={c.nombre} descripcion={c.seo} datos={[migas(Astro.site!, [[c.nombre, `/categoria/${categoria}`]])]}>
   <h1 class="titulo-seccion">{c.nombre}</h1><p>{c.texto}</p>
-  {lista.length ? <Tarjetas lista={lista} /> : <p>Todavía no hay publicaciones en esta sección.</p>}
+  {lista.length ? <><h2 class="oculto">Publicaciones</h2><Tarjetas lista={lista} /></> : <p>Todavía no hay publicaciones en esta sección.</p>}
 </Base>

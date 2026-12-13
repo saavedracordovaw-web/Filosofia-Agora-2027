@@ -10,12 +10,17 @@ const ultimas = ensayos.filter((a) => a !== primero).slice(0, 6);
 const destacados = todos.filter((a) => a.entry.destacado && a !== primero);
 const resenas = todos.filter((a) => a.entry.categoria === 'resenas' && a !== primero).slice(0, 3);
 const imagen = primero?.entry.portada || primero?.entry.libro.portada;
+const editor = { '@type': 'Person', name: s.firma, url: new URL('/sobre-el-autor', Astro.site).href };
+const datos = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: s.nombre, url: Astro.site!.href, description: s.lema, inLanguage: 'es' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: s.nombre, url: Astro.site!.href, description: s.lema, founder: editor, logo: new URL('/favicon-96.png', Astro.site).href },
+];
 ---
-<Base imagen={imagen} imagenAlt={primero?.entry.portadaAlt}>
+<Base imagen={imagen} imagenAlt={primero?.entry.portadaAlt} datos={datos} descripcion={`${s.lema}. Dirigida por ${s.firma}.`}>
   <h1 class="oculto">{s.nombre}</h1>
   {primero ? (
     <article class="destacada">
-      {imagen && <a href={`/articulos/${primero.slug}`}><img class="foto" src={imagen} alt={primero.entry.portadaAlt || primero.entry.title} /></a>}
+      {imagen && <a href={`/articulos/${primero.slug}`}><img class="foto" src={imagen} alt={primero.entry.portadaAlt || primero.entry.title} fetchpriority="high" /></a>}
       <div>
         <div class="meta">{categorias[primero.entry.categoria].nombre}</div>
         <h2><a href={`/articulos/${primero.slug}`}>{primero.entry.title}</a></h2>

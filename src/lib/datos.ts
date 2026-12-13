@@ -6,11 +6,11 @@ declare const process: { cwd(): string };
 const reader = createReader(process.cwd(), config);
 
 export const categorias = {
-  filosofia: { nombre: 'Filosofía', texto: 'Metafísica, conocimiento, ética y antropología.' },
-  historia: { nombre: 'Historia', texto: 'Del Perú y el mundo a Piura y su patrimonio.' },
-  sociologia: { nombre: 'Sociología', texto: 'Cultura, identidad, religión y sociedad.' },
-  'filosofia-politica': { nombre: 'Filosofía política', texto: 'Estado, legitimidad, justicia y libertad.' },
-  resenas: { nombre: 'Reseñas', texto: 'Libros, textos clásicos y autores.' },
+  filosofia: { nombre: 'Filosofía', texto: 'Metafísica, conocimiento, ética y antropología.', seo: 'Artículos y ensayos de filosofía: metafísica, conocimiento, ética y antropología, en El Ágora del Pensamiento.' },
+  historia: { nombre: 'Historia', texto: 'Del Perú y el mundo a Piura y su patrimonio.', seo: 'Artículos de historia del Perú y del mundo, de Piura y su patrimonio, en El Ágora del Pensamiento.' },
+  sociologia: { nombre: 'Sociología', texto: 'Cultura, identidad, religión y sociedad.', seo: 'Artículos de sociología sobre cultura, identidad, religión y sociedad, en El Ágora del Pensamiento.' },
+  'filosofia-politica': { nombre: 'Filosofía política', texto: 'Estado, legitimidad, justicia y libertad.', seo: 'Reflexiones de filosofía política sobre el Estado, la legitimidad, la justicia y la libertad.' },
+  resenas: { nombre: 'Reseñas', texto: 'Libros, textos clásicos y autores.', seo: 'Reseñas críticas de libros, textos clásicos y autores, en El Ágora del Pensamiento.' },
 };
 
 export const ajustes = async () => (await reader.singletons.ajustes.read())!;
@@ -34,7 +34,7 @@ const reglas: Config = {
       transform(node: any) {
         const { imagen, alt, pie } = node.attributes;
         if (!imagen) return null;
-        const hijos: Etiqueta[] = [new Tag('img', { src: imagen, alt: alt ?? '', loading: 'lazy' })];
+        const hijos: Etiqueta[] = [new Tag('img', { src: imagen, alt: alt ?? '', loading: 'lazy', decoding: 'async' })];
         if (pie) hijos.push(new Tag('figcaption', {}, [pie]));
         return new Tag('figure', {}, hijos);
       },
@@ -46,7 +46,7 @@ const reglas: Config = {
       attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
       transform(node: any) {
         const { src, alt, title } = node.attributes;
-        const img = new Tag('img', { src, alt: alt ?? '', loading: 'lazy' });
+        const img = new Tag('img', { src, alt: alt ?? '', loading: 'lazy', decoding: 'async' });
         return title ? new Tag('span', { class: 'con-pie' }, [img, new Tag('span', { class: 'pie' }, [title])]) : img;
       },
     },
@@ -64,3 +64,10 @@ export async function bibliografia(a: Articulo) {
 
 export const fechaLarga = (f: string) =>
   new Date(f + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Migas de pan (datos estructurados) a partir de pares [nombre, ruta] */
+export const migas = (site: URL, pasos: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Inicio', '/'] as [string, string], ...pasos].map(([name, ruta], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(ruta, site).href })),
+});

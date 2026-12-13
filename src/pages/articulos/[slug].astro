@@ -1,12 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tarjetas from '../../layouts/Tarjetas.astro';
-import { ajustes, articulos, bibliografia, categorias, cuerpo, fechaLarga } from '../../lib/datos';
+import { ajustes, articulos, bibliografia, categorias, cuerpo, fechaLarga, migas } from '../../lib/datos';
 export async function getStaticPaths() {
   const todos = await articulos();
   return todos.map((a) => ({
     params: { slug: a.slug },
-    props: { a, relacionados: todos.filter((o) => o.slug !== a.slug && o.entry.categoria === a.entry.categoria).slice(0, 3) },
+    props: {
+      a,
+      // Primero las de la misma categoría y con etiquetas en común; si no hay, las que compartan etiquetas
+      relacionados: todos
+        .filter((o) => o.slug !== a.slug)
+        .map((o) => ({ o, puntos: (o.entry.categoria === a.entry.categoria ? 2 : 0) + o.entry.etiquetas.filter((e) => a.entry.etiquetas.includes(e)).length }))
+        .filter((r) => r.puntos > 0)
+        .sort((x, y) => y.puntos - x.puntos)
+        .slice(0, 3)
+        .map((r) => r.o),
+    },
   }));
 }
 const { a, relacionados } = Astro.props;
@@ -21,16 +31,34 @@ const categoria = categorias[entry.categoria].nombre;
 const minutos = Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length / 200));
 const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
 const t = encodeURIComponent(entry.title);
-const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, datePublished: entry.fecha, author: { '@type': 'Person', name: autor }, publisher: { '@type': 'Organization', name: s.nombre }, ...(portada && { image: new URL(portada, Astro.site).href }) };
+const pagina = new URL(`/articulos/${a.slug}`, Astro.site).href;
+const datos = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.title,
+    description: entry.resumen,
+    datePublished: entry.fecha,
+    inLanguage: 'es',
+    mainEntityOfPage: pagina,
+    articleSection: categoria,
+    ...(entry.etiquetas.length && { keywords: entry.etiquetas.join(', ') }),
+    author: { '@type': 'Person', name: autor, ...(autor === s.firma && { url: new URL('/sobre-el-autor', Astro.site).href }) },
+    publisher: { '@type': 'Organization', name: s.nombre, url: Astro.site!.href },
+    ...(portada && { image: new URL(portada, Astro.site).href }),
+    ...(entry.categoria === 'resenas' && libro.titulo && { about: { '@type': 'Book', name: libro.titulo, ...(libro.autor && { author: { '@type': 'Person', name: libro.autor } }) } }),
+  },
+  migas(Astro.site!, [[categoria, `/categoria/${entry.categoria}`], [entry.title, `/articulos/${a.slug}`]]),
+];
 ---
-<Base titulo={entry.title} descripcion={entry.resumen} imagen={portada} imagenAlt={entry.portadaAlt} tipo="article" fecha={entry.fecha} autor={autor}>
+<Base titulo={entry.title} descripcion={entry.resumen} imagen={portada} imagenAlt={entry.portadaAlt} tipo="article" fecha={entry.fecha} autor={autor} datos={datos}>
   <article class="articulo">
     <div class="meta"><a href={`/categoria/${entry.categoria}`}>{categoria}</a> {entry.subcategoria && `· ${entry.subcategoria}`}</div>
     <h1>{entry.title}</h1>
     {entry.subtitulo && <p class="subtitulo">{entry.subtitulo}</p>}
     <div class="meta">{autor} · {fechaLarga(entry.fecha)} · {minutos} min de lectura</div>
     {entry.resumen && <p class="entradilla">{entry.resumen}</p>}
-    {entry.portada && <img class="foto" src={entry.portada} alt={entry.portadaAlt} />}
+    {entry.portada && <img class="foto" src={entry.portada} alt={entry.portadaAlt || entry.title} fetchpriority="high" />}
     {entry.categoria === 'resenas' && (libro.titulo || libro.autor || libro.portada) && (
       <aside class="ficha">
         {libro.portada && <img class="libro" src={libro.portada} alt={`Portada de ${libro.titulo || 'el libro reseñado'}`} />}
@@ -54,7 +82,6 @@ const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: 
     <p><a class="volver" href={`/categoria/${entry.categoria}`}>← Volver a {categoria}</a></p>
   </article>
   {relacionados.length > 0 && <section class="seccion"><h2>Artículos relacionados</h2><Tarjetas lista={relacionados} /></section>}
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
 </Base>
 <script>
   const c = document.querySelector('.cuerpo')!;

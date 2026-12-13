@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tarjetas from '../../layouts/Tarjetas.astro';
-import { ajustes, articulos, categorias, cuerpo, fechaLarga } from '../../lib/datos';
+import { ajustes, articulos, bibliografia, categorias, cuerpo, fechaLarga } from '../../lib/datos';
 export async function getStaticPaths() {
   const todos = await articulos();
   return todos.map((a) => ({
@@ -13,19 +13,37 @@ const { a, relacionados } = Astro.props;
 const { entry } = a;
 const s = await ajustes();
 const html = await cuerpo(a);
+const referencias = await bibliografia(a);
+const autor = entry.autor || s.firma;
+const { libro } = entry;
+const portada = entry.portada || libro.portada;
+const categoria = categorias[entry.categoria].nombre;
 const minutos = Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length / 200));
 const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
 const t = encodeURIComponent(entry.title);
-const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, datePublished: entry.fecha, author: { '@type': 'Person', name: s.firma } };
+const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, datePublished: entry.fecha, author: { '@type': 'Person', name: autor }, publisher: { '@type': 'Organization', name: s.nombre }, ...(portada && { image: new URL(portada, Astro.site).href }) };
 ---
-<Base titulo={entry.title} descripcion={entry.resumen}>
+<Base titulo={entry.title} descripcion={entry.resumen} imagen={portada} imagenAlt={entry.portadaAlt} tipo="article" fecha={entry.fecha} autor={autor}>
   <article class="articulo">
-    <div class="meta"><a href={`/categoria/${entry.categoria}`}>{categorias[entry.categoria].nombre}</a> {entry.subcategoria && `· ${entry.subcategoria}`}</div>
+    <div class="meta"><a href={`/categoria/${entry.categoria}`}>{categoria}</a> {entry.subcategoria && `· ${entry.subcategoria}`}</div>
     <h1>{entry.title}</h1>
-    <p><em>{entry.resumen}</em></p>
-    <div class="meta">{s.firma} · {fechaLarga(entry.fecha)} · {minutos} min de lectura</div>
-    {entry.portada && <img class="foto" src={entry.portada} alt="" />}
+    {entry.subtitulo && <p class="subtitulo">{entry.subtitulo}</p>}
+    <div class="meta">{autor} · {fechaLarga(entry.fecha)} · {minutos} min de lectura</div>
+    {entry.resumen && <p class="entradilla">{entry.resumen}</p>}
+    {entry.portada && <img class="foto" src={entry.portada} alt={entry.portadaAlt} />}
+    {entry.categoria === 'resenas' && (libro.titulo || libro.autor || libro.portada) && (
+      <aside class="ficha">
+        {libro.portada && <img class="libro" src={libro.portada} alt={`Portada de ${libro.titulo || 'el libro reseñado'}`} />}
+        <div>
+          <div class="meta">Libro reseñado</div>
+          <p><em>{libro.titulo}</em></p>
+          <p>{libro.autor}</p>
+          <div class="meta">{libro.editorial}</div>
+        </div>
+      </aside>
+    )}
     <div class="cuerpo" set:html={html} />
+    {referencias && <section class="bibliografia"><h2>Referencias</h2><div set:html={referencias} /></section>}
     {entry.etiquetas.length > 0 && <p class="meta">Etiquetas: {entry.etiquetas.join(' · ')}</p>}
     <div class="compartir">
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}>Facebook</a>
@@ -33,6 +51,7 @@ const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: 
       <a href={`https://twitter.com/intent/tweet?url=${url}&text=${t}`}>X</a>
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}>LinkedIn</a>
     </div>
+    <p><a class="volver" href={`/categoria/${entry.categoria}`}>← Volver a {categoria}</a></p>
   </article>
   {relacionados.length > 0 && <section class="seccion"><h2>Artículos relacionados</h2><Tarjetas lista={relacionados} /></section>}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Tarjetas from '../layouts/Tarjetas.astro';
 import { articulos } from '../lib/datos';
 ---
-<Base titulo="Buscar">
+<Base titulo="Buscar" noindex>
   <h1>Buscar</h1>
   <p id="aviso" hidden>No se encontraron artículos.</p>
   <Tarjetas lista={await articulos()} />

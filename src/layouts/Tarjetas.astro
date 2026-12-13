@@ -1,0 +1,15 @@
+---
+import { categorias, fechaLarga } from '../lib/datos';
+const { lista } = Astro.props;
+---
+<div class="lista">
+  {lista.map(({ slug, entry }) => (
+    <article data-texto={[entry.title, entry.resumen, entry.subcategoria, categorias[entry.categoria].nombre, ...entry.etiquetas].join(' ')}>
+      {entry.portada && <a href={`/articulos/${slug}`}><img class="foto" src={entry.portada} alt="" loading="lazy" /></a>}
+      <div class="meta">{categorias[entry.categoria].nombre}</div>
+      <h3><a href={`/articulos/${slug}`}>{entry.title}</a></h3>
+      <p>{entry.resumen}</p>
+      <div class="meta">{fechaLarga(entry.fecha)}</div>
+    </article>
+  ))}
+</div>

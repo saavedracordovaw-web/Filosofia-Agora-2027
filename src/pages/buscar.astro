@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjetas from '../layouts/Tarjetas.astro';
+import { articulos } from '../lib/datos';
+---
+<Base titulo="Buscar">
+  <h1>Buscar</h1>
+  <p id="aviso" hidden>No se encontraron artículos.</p>
+  <Tarjetas lista={await articulos()} />
+</Base>
+<script>
+  const norm = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const q = norm(new URLSearchParams(location.search).get('q') ?? '');
+  let n = 0;
+  document.querySelectorAll<HTMLElement>('[data-texto]').forEach((e) => {
+    e.hidden = !norm(e.dataset.texto!).includes(q);
+    if (!e.hidden) n++;
+  });
+  document.getElementById('aviso')!.hidden = n > 0;
+</script>

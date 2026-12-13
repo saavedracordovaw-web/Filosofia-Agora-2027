@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjetas from '../../layouts/Tarjetas.astro';
+import { ajustes, articulos, categorias, cuerpo, fechaLarga } from '../../lib/datos';
+export async function getStaticPaths() {
+  const todos = await articulos();
+  return todos.map((a) => ({
+    params: { slug: a.slug },
+    props: { a, relacionados: todos.filter((o) => o.slug !== a.slug && o.entry.categoria === a.entry.categoria).slice(0, 3) },
+  }));
+}
+const { a, relacionados } = Astro.props;
+const { entry } = a;
+const s = await ajustes();
+const html = await cuerpo(a);
+const minutos = Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length / 200));
+const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
+const t = encodeURIComponent(entry.title);
+const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, datePublished: entry.fecha, author: { '@type': 'Person', name: s.firma } };
+---
+<Base titulo={entry.title} descripcion={entry.resumen}>
+  <article class="articulo">
+    <div class="meta"><a href={`/categoria/${entry.categoria}`}>{categorias[entry.categoria].nombre}</a> {entry.subcategoria && `· ${entry.subcategoria}`}</div>
+    <h1>{entry.title}</h1>
+    <p><em>{entry.resumen}</em></p>
+    <div class="meta">{s.firma} · {fechaLarga(entry.fecha)} · {minutos} min de lectura</div>
+    {entry.portada && <img class="foto" src={entry.portada} alt="" />}
+    <div class="cuerpo" set:html={html} />
+    {entry.etiquetas.length > 0 && <p class="meta">Etiquetas: {entry.etiquetas.join(' · ')}</p>}
+    <div class="compartir">
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}>Facebook</a>
+      <a href={`https://wa.me/?text=${t}%20${url}`}>WhatsApp</a>
+      <a href={`https://twitter.com/intent/tweet?url=${url}&text=${t}`}>X</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}>LinkedIn</a>
+    </div>
+  </article>
+  {relacionados.length > 0 && <section class="seccion"><h2>Artículos relacionados</h2><Tarjetas lista={relacionados} /></section>}
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  const c = document.querySelector('.cuerpo')!;
+  // Notas al pie escritas como [[texto]]
+  const notas: string[] = [];
+  c.innerHTML = c.innerHTML.replace(/\[\[([\s\S]+?)\]\]/g, (_m, t) => {
+    const n = notas.push(t);
+    return `<sup><a id="ref${n}" href="#nota${n}">${n}</a></sup>`;
+  });
+  if (notas.length)
+    c.insertAdjacentHTML('beforeend', `<div class="notas"><ol>${notas.map((t, i) => `<li id="nota${i + 1}">${t} <a href="#ref${i + 1}">↑</a></li>`).join('')}</ol></div>`);
+  const titulos = c.querySelectorAll('h2,h3');
+  if (titulos.length > 1) {
+    const nav = document.createElement('nav');
+    nav.className = 'indice';
+    nav.innerHTML = '<strong>Índice</strong>';
+    titulos.forEach((h, i) => {
+      h.id ||= `s${i}`;
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      a.style.display = 'block';
+      nav.append(a);
+    });
+    c.prepend(nav);
+  }
+</script>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { ajustes } from '../lib/datos';
+const s = await ajustes();
+---
+<Base titulo="Sobre el autor">
+  <div class="articulo autor">{s.foto && <img src={s.foto} alt={s.firma} />}<div><h1>{s.firma}</h1><p>{s.biografia}</p></div></div>
+</Base>

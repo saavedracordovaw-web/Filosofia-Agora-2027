@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjetas from '../layouts/Tarjetas.astro';
+import { ajustes, articulos, categorias, fechaLarga } from '../lib/datos';
+const s = await ajustes();
+const todos = await articulos();
+const [primero, ...resto] = todos;
+const destacados = todos.filter((a) => a.entry.destacado);
+---
+<Base>
+  {primero && (
+    <article class="destacada">
+      {primero.entry.portada && <a href={`/articulos/${primero.slug}`}><img class="foto" src={primero.entry.portada} alt="" /></a>}
+      <div>
+        <div class="meta">{categorias[primero.entry.categoria].nombre}</div>
+        <h2><a href={`/articulos/${primero.slug}`}>{primero.entry.title}</a></h2>
+        <p>{primero.entry.resumen}</p>
+        <div class="meta">{s.firma} · {fechaLarga(primero.entry.fecha)}</div>
+        <p><a href={`/articulos/${primero.slug}`}>Leer artículo</a></p>
+      </div>
+    </article>
+  )}
+  {resto.length > 0 && <section><h2>Últimas publicaciones</h2><Tarjetas lista={resto.slice(0, 6)} /></section>}
+  {destacados.length > 0 && (
+    <section class="seccion"><h2>Ensayos destacados</h2><div class="filas">{destacados.map((a) => <a href={`/articulos/${a.slug}`}>{a.entry.title}</a>)}</div></section>
+  )}
+  <section class="seccion">
+    <h2>Explorar por disciplinas</h2>
+    <div class="disciplinas">{Object.entries(categorias).map(([k, c]) => <a href={`/categoria/${k}`}><strong>{c.nombre}</strong>{c.texto}</a>)}</div>
+  </section>
+  <section class="seccion autor">
+    {s.foto && <img src={s.foto} alt={s.firma} />}
+    <div><h2>Sobre el autor</h2><p>{s.biografia}</p></div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+body{margin:0;background:#F6F6F4;color:#1D1F22;font:18px/1.7 'Source Serif 4',Georgia,serif}
+a{color:#34383E}a:hover{color:#000}
+img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,.marca{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15}
+.ancho{max-width:1112px;margin:0 auto;padding:0 24px}
+.cabecera{text-align:center;padding:36px 0 24px}
+.marca{font-size:clamp(52px,9vw,84px);font-weight:600;text-decoration:none;color:#1D1F22}
+.lema{font-style:italic;color:#45484D}
+.menu{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;border-top:2px solid #1D1F22;border-bottom:1px solid #1D1F22;padding:12px 0;font:500 14px Inter,sans-serif}
+.menu a{text-decoration:none}
+.menu form{margin-left:auto}
+input{font:inherit;min-height:40px;border:1px solid #7D828A;padding:0 12px;background:#fff;max-width:100%}
+.destacada{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:48px 0;border-bottom:1px solid #D4D4D2}
+.destacada>div{flex:1 1 360px}.destacada>a{flex:1 1 480px}
+.destacada h2{font-size:clamp(36px,5vw,52px);margin:8px 0}
+.foto{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px;padding:24px 0 48px}
+.lista h3{font-size:28px;margin:6px 0}h2 a,h3 a,.filas a{color:#1D1F22;text-decoration:none}
+.meta{font:13px Inter,sans-serif;color:#5C6066}
+.seccion{padding:32px 0;border-top:2px solid #1D1F22}.seccion h2{font-size:36px;margin:0 0 16px}
+.filas a{display:block;padding:16px 0;border-bottom:1px solid #D4D4D2;font:28px 'Cormorant Garamond',serif}
+.disciplinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px}
+.disciplinas a{background:#34383E;color:#F6F6F4;padding:26px 22px;text-decoration:none;font-size:16px}
+.disciplinas strong{display:block;font:600 30px 'Cormorant Garamond',serif;margin-bottom:8px}
+.autor{display:flex;flex-wrap:wrap;gap:32px;align-items:center}.autor img{width:220px}.autor p{max-width:640px}
+.articulo{max-width:720px;margin:0 auto;padding:40px 0;font-size:19px}
+.articulo h1{font-size:clamp(38px,6vw,56px);margin:8px 0}
+.cuerpo h2{font-size:34px}.cuerpo h3{font-size:26px}
+.cuerpo blockquote{margin:28px 0;padding:4px 0;border-top:1px solid #1D1F22;border-bottom:1px solid #1D1F22;font:italic 28px/1.35 'Cormorant Garamond',serif}
+.cuerpo table{width:100%;border-collapse:collapse;font-size:16px}.cuerpo td,.cuerpo th{border:1px solid #D4D4D2;padding:8px}
+.indice{border-left:2px solid #7D828A;padding:4px 20px;margin:24px 0;font:15px/2 Inter,sans-serif}
+.notas{border-top:1px solid #D4D4D2;font-size:15px;margin-top:32px}
+.compartir{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0;font:14px Inter,sans-serif}
+.compartir a{border:1px solid #34383E;padding:8px 16px;text-decoration:none}
+footer{background:#1D1F22;color:#E4E5E7;padding:40px 0;margin-top:40px;font:14px/1.8 Inter,sans-serif}
+footer a{color:#E4E5E7;margin-right:16px}

@@ -77,3 +77,6 @@ footer a{color:#E4E5E7;margin-right:16px}
   .articulo{padding:24px 0;font-size:18px}
   .lista{grid-template-columns:1fr}
 }
+
+/* Seis secciones: dos filas de tres en pantallas anchas */
+@media (min-width: 700px) { main .disciplinas { grid-template-columns: repeat(3, 1fr); } }
